@@ -36,7 +36,11 @@
   // partial-duration series, by average recurrence interval in years.
   const STORMS = {
     norman: { 1: 3.30, 2: 3.78, 5: 4.68, 10: 5.53 },
-    okc: { 1: 3.24, 2: 3.71, 5: 4.59, 10: 5.43 }
+    okc: { 1: 3.24, 2: 3.71, 5: 4.59, 10: 5.43 },
+    tulsa: { 1: 3.34, 2: 3.87, 5: 4.80, 10: 5.64 },
+    lawton: { 1: 3.16, 2: 3.63, 5: 4.49, 10: 5.28 },
+    stillwater: { 1: 3.21, 2: 3.68, 5: 4.53, 10: 5.30 },
+    enid: { 1: 2.92, 2: 3.42, 5: 4.34, 10: 5.17 }
   };
 
   const LIMITS = {

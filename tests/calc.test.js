@@ -81,3 +81,12 @@ test('slope guidance and site limits', () => {
   assert.equal(R.depthForSlope(13), null);
   assert.ok(R.calculate({ ...base, areas: { roof: 3001 } }).warnings.includes('bigSite'));
 });
+test('every place has storms that grow with rarity, and a name in both languages', () => {
+  require('../js/i18n.js');
+  for (const [place, depths] of Object.entries(R.STORMS)) {
+    assert.deepEqual(Object.keys(depths), ['1', '2', '5', '10'], place);
+    const d = Object.values(depths);
+    for (let i = 1; i < d.length; i++) assert.ok(d[i] > d[i - 1], place);
+    for (const lang of ['en', 'zh']) assert.ok(globalThis.RainText[lang].places[place], `${place} ${lang}`);
+  }
+});
