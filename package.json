@@ -1,0 +1,9 @@
+{
+  "name": "rain-garden-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estimate the size of a rain garden from roof area, rainfall, soil and depth.",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

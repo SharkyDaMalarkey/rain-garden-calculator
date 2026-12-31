@@ -1,0 +1,96 @@
+/* Fixed English text lives in index.html. This file holds its Chinese version
+   (`page`) plus, in both languages, the text that changes with the numbers. */
+globalThis.RainText = {
+  en: {
+    page: {},
+    langButton: '中文', langCode: 'zh-Hans', toMetric: 'Use metric', toUS: 'Use US units',
+    surfaces: { roof: 'Roof', paving: 'Asphalt or concrete', brick: 'Brick or pavers', gravel: 'Gravel', lawnSandy: 'Lawn, sandy soil', lawnHeavy: 'Lawn, clay soil' },
+    soils: { clayLoam: 'Clay loam', siltLoam: 'Silt loam', loam: 'Loam', loamySand: 'Loamy sand', sand: 'Sand' },
+    places: { norman: 'Norman, Oklahoma', okc: 'Oklahoma City, Oklahoma', custom: 'Somewhere else' },
+    year: (y, p) => `${y === '1' ? 'Yearly storm' : `${y}-year storm`} (${p})`,
+    needed: 'Your rain garden needs about', using: 'With the space you have', none: 'No answer yet',
+    shape: (w, l, n) => n > 1 ? `Split it into ${n} gardens, each about ${w} × ${l}.` : `For example, about ${w} × ${l}.`,
+    spaceNote: (need, cap) => `${need ? `The full size would be ${need}. ` : ''}This space fills up after ${cap} of rain.`,
+    noArea: 'Enter an area that drains to the garden.',
+    runoff: 'Runoff to catch', drain: 'Time to drain', captured: 'Rain it can hold', hours: h => `${h} hours`,
+    water: d => `Water, ${d}`, soil: r => `Soil soaks in ${r}`, overflow: 'Overflow',
+    cutLabel: 'Cross-section of the rain garden showing ponded water over soil',
+    mine: 'This calculator', osu: 'Oklahoma State, 5–10% of hard surfaces', wis: 'Wisconsin DNR, 75–100% of yearly runoff',
+    storm: (rain, arrive, held, over) => `In a ${rain} storm, about ${arrive} arrives. The garden holds ${held} and ${over} overflows.`,
+    stormFits: (rain, arrive) => `In a ${rain} storm, about ${arrive} arrives and the garden holds all of it.`,
+    sun: { S: 'Full sun', B: 'Sun or part shade' },
+    warn: {
+      rainTooDeep: () => 'This rain is as deep as the garden or deeper, so no size can hold it. Use less rain or more depth.',
+      slowSoil: v => `This soil soaks in less than ${v.minRate}, the minimum Oklahoma State recommends. Pick another spot or improve the soil.`,
+      drain48: () => 'Water would stand for more than 48 hours. Make the garden shallower or find faster soil.',
+      drain24: () => 'Water would stand for more than 24 hours. Choose plants that can take wet roots that long.',
+      bigSite: v => `This is past the Wisconsin DNR limit for a home rain garden (${v.maxImpervious} of hard surface or ${v.maxTotal} in total). Divide the area or ask a professional.`,
+      tooSteep: () => 'The slope is over 12%. Pick a flatter spot or ask a professional.',
+      slopeDepth: v => `For this slope, a depth of ${v.slopeDepth} is usually suggested.`
+    }
+  },
+  zh: {
+    page: {
+      title: '雨水花园计算器',
+      lede: '算一算：要接住屋顶和车道流下的雨水并让它渗入地下，需要多大的下凹式花园。',
+      lgAreas: '哪些地方的水会流进花园', hintAreas: '只计算会流到这个位置的部分。屋顶请按从上往下看的投影面积填写。',
+      lgRain: '要接住多少雨', lbRain: '一场雨的降雨量', hintRain: '25 毫米（1 英寸）是常用的起点。雨量越大，所需面积会增加得更快。',
+      lgSoil: '土壤与形状', lbSoil: '土壤类型', lbRate: '实测渗透速率（如果测过）', lbDepth: '蓄水深度', lbSlope: '地面坡度', lbSpace: '可用面积（如果有限）',
+      reset: '恢复示例数据',
+      note: '<b>这是规划用的估算，不是工程或排水建议。</b>请先测试土壤并查询当地规定；如果水可能流到建筑物或邻居家，请咨询专业人士。',
+      h2Checks: '与已发布的经验法则比较',
+      checksText: '这些法则的目标不同，结果有差异是正常的。本计算器假设整场雨水在下渗之前全部存在花园里，所以在渗水快的土壤上结果偏大、偏保守。威斯康星州的系数是根据当地降雨得出的。',
+      h2Storm: '遇到大暴雨会怎样', lbPlace: '地点', lbYear: '罕见程度', lbStorm: '暴雨降雨量',
+      stormHint: '这里假设花园一开始是空的，并忽略下雨期间渗走的水。美国其他地点可在 <a href="https://hdsc.nws.noaa.gov/pfds/">NOAA 降雨频率数据服务器</a>查询 24 小时降雨量后填入。',
+      h2Site: '动土之前',
+      siteList: '<li>离任何建筑物至少 3 米（10 英尺），离水井至少 30 米（100 英尺）。</li><li>避开化粪池系统、地下管线和现有树木下方。</li><li>在美国，动土前请拨打 811；在其他地方，请联系当地管线单位。</li><li>不要选长期潮湿或地下水位很浅的地方。</li><li>事先安排好溢流的去向，不要让水流到建筑物或邻居家。</li>',
+      h2Test: '测试土壤',
+      testList: '<li>在准备建花园的位置挖一个 20 厘米（8 英寸）深的坑。</li><li>灌满水，让它渗完，使土壤湿润。</li><li>再次灌满，记录渗完所需的时间。</li><li>用深度除以小时数。例如 200 毫米深的坑 4 小时渗完，就是每小时 50 毫米。</li>',
+      testNote: '俄克拉荷马州立大学建议渗透速率至少为每小时 13 毫米（0.5 英寸）。如果达不到，请换个位置，或改良土壤后重新测试。',
+      h2Plants: '适合俄克拉荷马州的植物',
+      plantText: '选自俄克拉荷马州立大学的推荐名单，适合雨水花园中时湿时干的区域。其他地区请咨询当地农业推广机构或本土植物协会。马利筋属和半边莲属等植物误食有毒，如果有儿童或宠物，请先查清楚。',
+      h2Method: '计算方法', method: '花园面积 = 有效面积 × 降雨量 ÷（蓄水深度 − 降雨量）。有效面积是各类地面的面积乘以其径流比例。计算时把花园侧壁当作垂直的。',
+      privacy: '您输入的数字只保存在这个浏览器里。', h2Sources: '资料来源', code: 'GitHub 上的源代码和详细说明'
+    },
+    langButton: 'English', langCode: 'en', toMetric: '使用公制', toUS: '使用美制',
+    surfaces: { roof: '屋顶', paving: '沥青或混凝土', brick: '砖或铺装块', gravel: '碎石', lawnSandy: '草坪（沙质土）', lawnHeavy: '草坪（黏质土）' },
+    soils: { clayLoam: '黏壤土', siltLoam: '粉壤土', loam: '壤土', loamySand: '壤质砂土', sand: '砂土' },
+    places: { norman: '俄克拉荷马州诺曼市', okc: '俄克拉荷马州俄克拉荷马城', custom: '其他地点' },
+    year: (y, p) => `${y} 年一遇（${p}）`,
+    needed: '您的雨水花园大约需要', using: '按您现有的面积', none: '暂时无法计算',
+    shape: (w, l, n) => n > 1 ? `建议分成 ${n} 个花园，每个约 ${w} × ${l}。` : `例如约 ${w} × ${l}。`,
+    spaceNote: (need, cap) => `${need ? `完整尺寸应为 ${need}。` : ''}这个面积在下雨 ${cap} 后就会蓄满。`,
+    noArea: '请输入会流进花园的汇水面积。',
+    runoff: '需接住的径流', drain: '排空时间', captured: '可容纳的雨量', hours: h => `${h} 小时`,
+    water: d => `积水 ${d}`, soil: r => `土壤渗透 ${r}`, overflow: '溢流口',
+    cutLabel: '雨水花园剖面图，显示土壤上方的积水',
+    mine: '本计算器', osu: '俄克拉荷马州立大学：硬质地面的 5–10%', wis: '威斯康星州自然资源部：年径流的 75–100%',
+    storm: (rain, arrive, held, over) => `一场 ${rain} 的暴雨约带来 ${arrive} 的水。花园能容纳 ${held}，其余 ${over} 会溢出。`,
+    stormFits: (rain, arrive) => `一场 ${rain} 的雨约带来 ${arrive} 的水，花园可以全部容纳。`,
+    sun: { S: '全日照', B: '全日照或半阴' },
+    warn: {
+      rainTooDeep: () => '降雨量达到或超过了花园深度，多大的面积都装不下。请减小雨量或增加深度。',
+      slowSoil: v => `这种土壤的渗透速率低于俄克拉荷马州立大学建议的最低值 ${v.minRate}。请换个位置或改良土壤。`,
+      drain48: () => '积水会超过 48 小时。请把花园做浅一些，或选择渗水更快的土壤。',
+      drain24: () => '积水会超过 24 小时。请选择根部能耐受这么久积水的植物。',
+      bigSite: v => `这超出了威斯康星州自然资源部对家庭雨水花园的上限（硬质地面 ${v.maxImpervious}，或总面积 ${v.maxTotal}）。请分区处理或咨询专业人士。`,
+      tooSteep: () => '坡度超过 12%。请选择更平缓的位置或咨询专业人士。',
+      slopeDepth: v => `这种坡度通常建议的深度为 ${v.slopeDepth}。`
+    }
+  },
+  // [scientific name, English, Chinese, sun] from Oklahoma State's HLA-6454 list
+  plants: [
+    ['Asclepias incarnata', 'Swamp milkweed', '沼泽马利筋', 'S'],
+    ['Lobelia cardinalis', 'Cardinal flower', '红花半边莲', 'B'],
+    ['Hibiscus moscheutos', 'Rose mallow', '芙蓉葵', 'S'],
+    ['Iris versicolor', 'Blue flag iris', '变色鸢尾', 'B'],
+    ['Echinacea purpurea', 'Purple coneflower', '松果菊', 'S'],
+    ['Rudbeckia hirta', 'Black-eyed Susan', '黑心金光菊', 'S'],
+    ['Liatris spicata', 'Gayfeather', '蛇鞭菊', 'S'],
+    ['Baptisia australis', 'Blue false indigo', '蓝花赝靛', 'S'],
+    ['Panicum virgatum', 'Switchgrass', '柳枝稷', 'B'],
+    ['Chasmanthium latifolium', 'Inland seaoats', '小盼草', 'B'],
+    ['Cephalanthus occidentalis', 'Buttonbush', '北美风箱树', 'B'],
+    ['Callicarpa americana', 'American beautyberry', '美洲紫珠', 'B']
+  ]
+};

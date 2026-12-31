@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain garden calculator</title>
+<meta name="description" content="Estimate how big a rain garden should be from your roof, rainfall, soil and depth. Free, open source, in English and Chinese.">
+<meta name="claude:search" content="A rain garden size calculator. Enter roof and paving areas, rainfall, soil and ponding depth to get a garden area, runoff volume, drain time and big-storm overflow. Includes a cross-section drawing, published rules of thumb, a site checklist and a plant list, in English and Chinese.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='%232b86b8'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1 data-t="title">Rain garden calculator</h1>
+      <p data-t="lede">Find out how big a planted hollow needs to be to catch the rain from your roof and driveway and let it soak in.</p>
+    </div>
+    <div class="switches">
+      <button id="lang" type="button" lang="zh-Hans">中文</button>
+      <button id="units" type="button"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap tool">
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend data-t="lgAreas">What drains to the garden</legend>
+      <p class="hint" data-t="hintAreas">Count only the part that will flow to this spot. For a roof, use its footprint seen from above.</p>
+      <div class="grid" id="areas"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="lgRain">Rain to catch</legend>
+      <label class="field"><span data-t="lbRain">Rainfall in one storm</span>
+        <span class="unit"><input id="rain" type="number" min="0" step="any" inputmode="decimal"><i data-u="rain"></i></span></label>
+      <p class="hint" data-t="hintRain">One inch (25 mm) is a common starting point. A larger storm needs a much larger garden.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="lgSoil">Soil and shape</legend>
+      <label class="field"><span data-t="lbSoil">Soil type</span><select id="soil"></select></label>
+      <label class="field"><span data-t="lbRate">Measured soak-in rate, if you have tested it</span>
+        <span class="unit"><input id="rate" type="number" min="0" step="any" inputmode="decimal"><i data-u="rate"></i></span></label>
+      <label class="field"><span data-t="lbDepth">Ponding depth</span>
+        <span class="slide"><input id="depth" type="range" min="3" max="8" step="1"><output id="depthOut" for="depth"></output></span></label>
+      <label class="field"><span data-t="lbSlope">Slope of the ground</span>
+        <span class="unit"><input id="slope" type="number" min="0" step="any" inputmode="decimal"><i>%</i></span></label>
+      <label class="field"><span data-t="lbSpace">Space you have, if it is limited</span>
+        <span class="unit"><input id="space" type="number" min="0" step="any" inputmode="decimal"><i data-u="area"></i></span></label>
+    </fieldset>
+    <button id="reset" type="button" class="plain" data-t="reset">Start again with the example</button>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <p class="cap" id="bigLabel"></p>
+    <p class="big" id="big"></p>
+    <p id="shape"></p>
+    <svg id="cut" viewBox="0 0 640 300" role="img"></svg>
+    <dl id="facts"></dl>
+    <ul id="warnings"></ul>
+    <p class="note" data-t="note"><b>A planning estimate, not engineering or drainage advice.</b> Test your soil, check local rules, and ask a professional if water could reach a building or a neighbor.</p>
+  </section>
+</div>
+
+<section class="band check">
+  <div class="wrap">
+    <h2 data-t="h2Checks">How that compares with published rules of thumb</h2>
+    <div id="bars"></div>
+    <p data-t="checksText">These rules have different goals, so expect a spread. The calculator sizes the garden to hold your whole storm before any of it soaks in, which gives a larger, more cautious answer on fast-draining soil. The Wisconsin factors come from Wisconsin rainfall.</p>
+  </div>
+</section>
+
+<section class="wrap storm">
+  <h2 data-t="h2Storm">What happens in a big storm</h2>
+  <div class="picks">
+    <label class="field"><span data-t="lbPlace">Place</span><select id="place"></select></label>
+    <label class="field" id="yearField"><span data-t="lbYear">How rare</span><select id="year"></select></label>
+    <label class="field" id="customField"><span data-t="lbStorm">Storm rainfall</span>
+      <span class="unit"><input id="custom" type="number" min="0" step="any" inputmode="decimal"><i data-u="rain"></i></span></label>
+  </div>
+  <div class="meter"><span id="held"></span></div>
+  <p id="stormText"></p>
+  <p class="hint" data-t="stormHint">This assumes the garden starts empty and ignores water that soaks in during the storm. Look up other US places in <a href="https://hdsc.nws.noaa.gov/pfds/">NOAA’s rainfall frequency server</a> and enter the 24-hour depth.</p>
+</section>
+
+<section class="band site">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="h2Site">Before you dig</h2>
+      <ul data-t="siteList">
+        <li>Stay at least 10 ft (3 m) from any building and 100 ft (30 m) from a well.</li>
+        <li>Keep away from septic systems, buried utilities and ground under existing trees.</li>
+        <li>In the US, call 811 before digging. Elsewhere, contact your utility companies.</li>
+        <li>Skip places that are always wet or have shallow groundwater.</li>
+        <li>Plan where the overflow goes, so it can’t reach a building or a neighbor.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-t="h2Test">Test the soil</h2>
+      <ol data-t="testList">
+        <li>Dig a hole 8 inches (20 cm) deep where the garden will go.</li>
+        <li>Fill it with water and let it drain, to wet the soil.</li>
+        <li>Fill it again and time how long it takes to empty.</li>
+        <li>Divide the depth by the hours. An 8-inch hole that empties in 4 hours gives 2 inches per hour.</li>
+      </ol>
+      <p data-t="testNote">Oklahoma State University looks for at least 0.5 inch (13 mm) per hour. If yours is slower, choose another spot or improve the soil and test again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap plants">
+  <h2 data-t="h2Plants">Plants to consider in Oklahoma</h2>
+  <p data-t="plantText">A selection from Oklahoma State University’s list for the parts of a rain garden that get wet from time to time. Elsewhere, ask your local extension office or native plant society. Some garden plants, including milkweed and lobelia, are poisonous if eaten, so check first if children or pets use the yard.</p>
+  <ul id="plantList"></ul>
+</section>
+</main>
+
+<footer>
+  <div class="wrap two">
+    <div>
+      <h2 data-t="h2Method">Method</h2>
+      <p data-t="method">Garden area = effective area × rain ÷ (ponding depth − rain). Effective area is each surface multiplied by the share of rain that runs off it. The sides are treated as vertical.</p>
+      <p data-t="privacy">Your numbers stay in this browser.</p>
+    </div>
+    <div>
+      <h2 data-t="h2Sources">Sources</h2>
+      <ul>
+        <li><a href="https://extension.okstate.edu/fact-sheets/sustainable-landscapes-designing-a-rain-garden-for-residential-property.html">Oklahoma State University Extension, HLA-6454</a></li>
+        <li><a href="https://dnr.wisconsin.gov/sites/default/files/topic/Stormwater/1009RainGarden.pdf">Wisconsin DNR Technical Standard 1009</a></li>
+        <li><a href="https://www.txdot.gov/manuals/des/hyd/chapter-4--hydrology/section-12--rational-method/runoff-coefficients.html">TxDOT runoff coefficients</a></li>
+        <li><a href="https://hdsc.nws.noaa.gov/pfds/">NOAA Atlas 14, Volume 8</a></li>
+        <li><a href="https://github.com/SharkyDaMalarkey/rain-garden-calculator" data-t="code">Source code and full notes on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="js/calc.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
