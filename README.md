@@ -10,7 +10,7 @@ A rain garden is a shallow planted hollow that catches rain from a roof or drive
 
 - Works out garden area, runoff, drain time and a sample shape from your surfaces, rainfall, soil, slope and depth
 - Shows how much rain a smaller space can hold
-- Shows how much a 1, 2, 5 or 10-year storm would overflow, with rainfall for Norman and Oklahoma City, or any depth you enter
+- Shows how much a 1, 2, 5 or 10-year storm would overflow, with rainfall for six Oklahoma cities (Norman, Oklahoma City, Tulsa, Lawton, Stillwater and Enid), or any depth you enter
 - Compares the answer with two published sizing rules
 - Warns about slow soil, long standing water, steep ground and oversized sites
 - Lists checks to make before digging, a soil test, and plants suggested for Oklahoma
@@ -84,7 +84,7 @@ To run the tests, use Node.js 20 or later:
 
 ## Ideas for later
 
-- Storm depths for more places
+- Storm depths for places outside Oklahoma
 - Plant lists for other regions
 - Sloped sides in the volume calculation
 - More languages
